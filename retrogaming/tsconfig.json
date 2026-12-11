@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "resolveJsonModule": true,
+    "target": "ES2020",
     "module": "esnext",
     "strict": true,
     "jsx": "preserve",

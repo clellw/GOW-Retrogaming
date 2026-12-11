@@ -1,5 +1,5 @@
 <template>
-  <Retrogaming msg="Welcome to Your Vue.js + TypeScript App"/>
+  <Retrogaming/>
 </template>
 
 <script lang="ts">
@@ -21,6 +21,11 @@ export default defineComponent({
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
-  margin-top: 60px;
+  margin: 0;
+}
+html, body {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 </style>

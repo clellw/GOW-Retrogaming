@@ -1,0 +1,56 @@
+[
+    {
+        "name": "seiya",
+        "level": 1,
+        "stats": {
+            "hp": 25,
+            "mp": 27,
+            "att": 6,
+            "def": 9,
+            "mag": 17,
+            "res": 10,
+            "spe": 12
+        },
+        "talent": {
+            "talentID": 0,
+            "name": "",
+            "description": "Gagne des MP à hauteur des dégâts magiques reçus"
+        },
+        "specials": [
+            {
+                "specID": 1,
+                "name": "",
+                "description": ".",
+                "cost": 4
+            }
+        ]
+    },
+
+
+    {
+        "name": "lanazt",
+        "level": 1,
+        "stats": {
+            "hp": 31,
+            "mp": 11,
+            "att": 15,
+            "def": 12,
+            "mag": 4,
+            "res": 7,
+            "spe": 10
+        },
+        "talent": {
+            "talentID": 1,
+            "name": "",
+            "description": "."
+        },
+        "specials": [
+            {
+                "specID": 10,
+                "name": "",
+                "description": ".",
+                "cost": 3
+            }
+        ]
+    }
+]

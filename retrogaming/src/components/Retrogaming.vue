@@ -21,8 +21,9 @@ export default defineComponent({
 <style scoped>
 
 canvas {
-  width: 70%;
-  height: 70%;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 
 </style>

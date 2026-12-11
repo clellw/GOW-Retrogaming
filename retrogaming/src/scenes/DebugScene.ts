@@ -1,4 +1,4 @@
-import {Scene, Engine, FreeCamera, Vector3, HemisphericLight, MeshBuilder, SpriteManager, Texture, Sprite, ExecuteCodeAction, ActionManager, Material, StandardMaterial, Color3} from "@babylonjs/core"
+import {Scene, Engine, FreeCamera, Vector3, HemisphericLight, MeshBuilder, SpriteManager, Texture, Sprite, ExecuteCodeAction, ActionManager, Material, StandardMaterial, Color3, Color4} from "@babylonjs/core"
 
 export class DebugScene {
 
@@ -41,21 +41,18 @@ export class DebugScene {
 
         const tileManager = new SpriteManager(
             "tileManager",
-            "./sprites/tiletestgrass2.png",
+            "./sprites/tiletestseat-20-14.png",
             10000, // max number of sprites
-            {width: 21, height: 14},
-            this.scene
-        );
-        
-        tileManager.texture=new Texture(
-            "./sprites/tiletestgrass2.png",
+            {width: 20, height: 14},
             this.scene,
-            false,
-            false,
+            0,
             Texture.NEAREST_SAMPLINGMODE
         );
         
-        const tileoffsety = -0.3;
+        
+        const tileoffsety = -0.125;
+
+        const cameraoffsetz = -6;
 
         /*
         
@@ -74,6 +71,8 @@ export class DebugScene {
         tile2.position.z = 4;
         tile2.width = 0.612;
         tile2.height = 0.408;*/
+        
+        const TILE_X = 0.625, TILE_Y = 0.4375;
 
         
         const grid: number[][] = [];
@@ -85,13 +84,34 @@ export class DebugScene {
                 
                 const tile = new Sprite(`tile.` + x + "." + y, tileManager);
 
-                tile.position.x = 0.6*x;
-                tile.position.y = 0.4*y + tileoffsety;
-                tile.position.z = 4;
-                tile.width = 0.613;
-                tile.height = 0.409;
+                tile.position.x = TILE_X*x;
+                tile.position.y = TILE_Y*y + tileoffsety;
+                tile.width = TILE_X;
+                tile.height = TILE_Y;
             }
         }
+
+        
+        const RoomManager = new SpriteManager(
+            "RoomManager",
+            "./sprites/tiletestlargeroom.png",
+            10000, // max number of sprites
+            {width: 260, height: 168},
+            this.scene,
+            0,
+            Texture.NEAREST_SAMPLINGMODE
+        );
+
+        
+        const roomofsety = 0.0943;
+
+        
+        const room = new Sprite('room', RoomManager);
+        
+        room.position.x = 0;
+        room.position.y = TILE_Y*-12 + roomofsety;
+        room.width = TILE_X*13;
+        room.height = TILE_Y*12;
 
         /*
         let i = false;
@@ -114,24 +134,38 @@ export class DebugScene {
             './sprites/seiya-walk.png',
             1,
             32,
-            this.scene
-        );
-        
-        PlayerManager.texture=new Texture(
-            "./sprites/seiya-walk.png",
             this.scene,
-            false,
-            false,
+            0,
             Texture.NEAREST_SAMPLINGMODE
         );
+        
         this.player = new Sprite('player', PlayerManager)
 
         
-        this.player.position = new Vector3(0,0,4)
+        this.player.position = new Vector3(0,0,0)
         this.player.playAnimation(0, 0, false, 10);
+
         
         
-        const sideCamera = new FreeCamera("SideCamera", new Vector3(0, 0, -1), this.scene);
+        //importing the sprites for the character
+        const PNGManager = new SpriteManager(
+            'PNGManager',
+            './sprites/reimei-walk.png',
+            1,
+            32,
+            this.scene,
+            0,
+            Texture.NEAREST_SAMPLINGMODE
+        );
+        
+        const reimei = new Sprite('reimei', PNGManager)
+
+        
+        reimei.position = new Vector3(TILE_X,TILE_Y,0)
+        reimei.playAnimation(12, 12, false, 10);
+        
+        
+        const sideCamera = new FreeCamera("SideCamera", new Vector3(0, 0, cameraoffsetz), this.scene);
         sideCamera.setTarget(this.player.position);
 
         const hemiLight = new HemisphericLight(
@@ -154,7 +188,7 @@ export class DebugScene {
         this.scene.actionManager.registerAction(new ExecuteCodeAction
             (ActionManager.OnKeyDownTrigger, (event) => {
                 let key = event.sourceEvent.key;
-                //console.log(key);
+                console.log(key);
                 if (key !== "Shift") {
                     key = key.toLowerCase();
                 }
@@ -175,8 +209,7 @@ export class DebugScene {
             })
         );
 
-        const TILE_X = 0.6, TILE_Y = 0.4;
-        const STEP_X = 0.03, STEP_Y = 0.02;
+        const STEP_X = TILE_X/20, STEP_Y = TILE_Y/20;
         let target = 0;
 
         this.scene.onBeforeRenderObservable.add(() => {
