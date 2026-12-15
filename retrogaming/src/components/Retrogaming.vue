@@ -6,13 +6,13 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { DebugScene } from '@/scenes/DebugScene';
+import { DebugSceneSlide } from '@/scenes/DebugSceneSlide';
 
 export default defineComponent({
   name: 'RetroGaming',
   mounted(){
     const canvas = document.querySelector("canvas")!;
-    new DebugScene(canvas);
+    new DebugSceneSlide(canvas);
   }
 });
 </script>

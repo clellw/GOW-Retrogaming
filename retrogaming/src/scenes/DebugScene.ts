@@ -10,6 +10,7 @@ export class DebugScene {
 
     constructor(private canvas:HTMLCanvasElement) {
         this.engine = new Engine(this.canvas, true);
+        this.engine.maxFPS = 60;
         this.scene = this.CreateScene();
         this.State = "idle";
 
