@@ -1,3 +1,4 @@
+import { MtrvaniaGrid } from "@/classes/MtrvaniaGrid";
 import {Scene, Engine, FreeCamera, Vector3, HemisphericLight, MeshBuilder, SpriteManager, Texture, Sprite, ExecuteCodeAction, ActionManager, Material, StandardMaterial, Color3, Color4, int} from "@babylonjs/core"
 
 export class PhysicsTestScene {
@@ -7,24 +8,32 @@ export class PhysicsTestScene {
     camera: FreeCamera;
     player!: Sprite;
     speed: Vector3 = new Vector3(0, 0, 0);
+    grounded = true;
     curAnimation = "Idle";
     prevAnimation = "";
 
+    // Constants for display
     UNIT: int = 16;
-    SCALE: int = 5;
+    SCALE: int = 10;
+    CAMERA_DISTANCE: int = 50;
+    DEAD_ZONE = { x: 2*this.SCALE, y: 1*this.SCALE };
     ANIMATION_SPEED: int = 100;
-    WALK_SPEED: int = 1;
+    // Constants for physics
+    WALK_SPEED: int = 3;
+    GRAVITY: int = 3;
+    MAX_FALL_SPEED: int = 5;
+    JUMP_FORCE: int = 10;
+    // To keep track of the keys pressed or released
     keyStatus: { [key: string]: boolean } = { arrowup: false, arrowdown: false, arrowleft: false, arrowright: false };
 
     constructor(private canvas:HTMLCanvasElement) {
         this.engine = new Engine(this.canvas, true);
         this.engine.maxFPS = 30;
         this.scene = new Scene(this.engine);
-        this.camera = new FreeCamera("Camera", new Vector3(0, 0, -6 * this.SCALE), this.scene);
+        this.camera = new FreeCamera("Camera", new Vector3(0, 0, -this.CAMERA_DISTANCE * this.SCALE), this.scene);
         this.CreateMap();
         this.CreatePlayer();
-        this.InitializeCamera(); // Useless ?
-        this.CreateLight(); // Useless ?
+        //this.InitializeCamera(); // Useless ?
         this.KeyManager();
         this.GameLoop();
         this.engine.runRenderLoop(()=> {
@@ -36,39 +45,25 @@ export class PhysicsTestScene {
         this.camera.setTarget(this.player.position);
     }
 
-    UpdateCamera(pos: Vector3): void {
-        this.camera.position.x = pos.x;
-        this.camera.position.y = pos.y;
+    UpdateCamera(): void {
+        // Difference of x and y positions betwwen the camera and the player
+        const diff = {x:  this.camera.position.x - this.player.position.x, y: this.camera.position.y - this.player.position.y};
+        // Update the camera position only if the player is outside of the dead zone
+        if (Math.abs(diff.x) >= this.DEAD_ZONE.x) {
+            if (diff.x < 0) this.camera.position.x = this.player.position.x - this.DEAD_ZONE.x;
+            else this.camera.position.x = this.player.position.x + this.DEAD_ZONE.x;
+        }
+        if (Math.abs(diff.y) >= this.DEAD_ZONE.y) {
+            if (diff.y < 0) this.camera.position.y = this.player.position.y - this.DEAD_ZONE.y;
+            else this.camera.position.y = this.player.position.y + this.DEAD_ZONE.y;
+        }
     }
 
     CreateMap(): void {
-        const blockManager = new SpriteManager(
-            "tileManager",
-            "./sprites/mtrvania/soil-block.png",
-            1024, // max number of sprites
-            {width: this.UNIT, height: this.UNIT}, // Pixel size of each sprite
-            this.scene,
-            0,
-            Texture.NEAREST_SAMPLINGMODE // To avoid blur if any zoom occurs
-        );
-        
-        // Creation of the grid of blocks
-        const grid: number[][] = [];
-        const  gridWidth = 10;
-        const  gridHeight = 5;
-
-        for(let x = -gridWidth; x <= gridWidth; x++) {
-            for(let y = -gridHeight; y <= gridHeight; y++) {
-                if (y === -1) {
-                    const tile = new Sprite(`tile.` + x + "." + y, blockManager);
-                    tile.position.x = x*this.SCALE;
-                    tile.position.y = y*this.SCALE;
-                    tile.width = this.SCALE;
-                    tile.height = this.SCALE;
-                    grid.push([x, y]);
-                }
-            }
-        }
+        // Creation of the draft
+        const draft: number[][] = [[1, 0, 1, 1], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+        // Creation of the grid
+        const mtrGrid = new MtrvaniaGrid(this.UNIT, this.SCALE, this.scene, draft);
     }
 
     CreatePlayer(): void {
@@ -85,16 +80,7 @@ export class PhysicsTestScene {
         this.player = new Sprite('player', PlayerManager)
         this.player.width = this.SCALE;
         this.player.height = this.SCALE;
-        this.player.position = new Vector3(0,0,0)
-    }
-
-    CreateLight(): void {
-        const hemiLight = new HemisphericLight(
-            "hemiLight",
-            new Vector3(0, 0, 0),
-            this.scene
-        );
-        hemiLight.intensity = 0.5;
+        this.player.position = new Vector3(0, this.SCALE, 0);
     }
 
     KeyManager(): void {
@@ -140,7 +126,6 @@ export class PhysicsTestScene {
         this.UpdateHorizontalPlayerSpeed();
         this.UpdateVerticalPlayerSpeed();
         this.UpdatePosition(this.player.position, this.speed.x, this.speed.y);
-
         // Update and apply the animation of the player
         this.UpdatePlayerAnimation();
     }
@@ -153,21 +138,36 @@ export class PhysicsTestScene {
     }
 
     UpdateVerticalPlayerSpeed(): void {
-        return;
+        // Check if grounded
+        if (this.player.position.y <= this.SCALE) {
+            this.grounded = true;
+            this.speed.y = 0;
+        }
+        else this.grounded = false;
+        // Cancel any movement if the player is crouching
+        if (this.IsPressed("arrowdown") && this.grounded) this.speed.x = 0;
+        // Jump if arrowup is pressed and the player is grounded
+        if (this.IsPressed("arrowup") && this.grounded) this.speed.y = this.JUMP_FORCE;
+        // Reduce vertical speed if the player is not grounded
+        else if (!this.grounded) this.speed.y = Math.max(this.speed.y - this.GRAVITY, -this.MAX_FALL_SPEED);
     }
 
     UpdatePlayerAnimation(): void {
         // Set the animation that will play
-        if (this.speed.x === 0) this.curAnimation = "Idle";
+        if (this.IsPressed("arrowdown") && this.grounded) this.curAnimation = "Crouch";
+        else if (this.speed.x === 0) this.curAnimation = "Idle";
         else this.curAnimation = "Walk";
-        if (this.speed.y < 0) this.curAnimation = "Jump";
-        else if (this.speed.y > 0) this.curAnimation = "Fall";
+        // Vertical animations overrides horizontal ones
+        if (this.speed.y > 0 || (this.speed.y === 0 && !this.grounded)) this.curAnimation = "Jump";
+        else if (this.speed.y < 0) this.curAnimation = "Fall";
 
         // Reverses the animation if needed
-        if (this.speed.x < 0) this.player.invertU = true;
-        else if (this.speed.x > 0) this.player.invertU = false;
+        const side = this.player.invertU;
+        if (this.IsPressed("arrowleft")) this.player.invertU = true;
+        else if (this.IsPressed("arrowright")) this.player.invertU = false;
+        const reflect = this.player.invertU !== side;
 
-        if (this.curAnimation !== this.prevAnimation) {
+        if ((this.curAnimation !== this.prevAnimation) || reflect) {
             this.prevAnimation = this.curAnimation;
             switch (this.curAnimation) {
                 case "Idle":
@@ -175,6 +175,9 @@ export class PhysicsTestScene {
                     break;
                 case "Walk":
                     this.player.playAnimation(4, 7, true, this.ANIMATION_SPEED*2);
+                    break;
+                case "Crouch":
+                    this.player.playAnimation(8, 26, true, this.ANIMATION_SPEED);
                     break;
                 case "Jump":
                     this.player.playAnimation(27, 30, true, this.ANIMATION_SPEED*4);
@@ -189,7 +192,7 @@ export class PhysicsTestScene {
     GameLoop(): void {
         this.scene.onBeforeRenderObservable.add(() => {
             this.UpdatePlayerState();
-            this.UpdateCamera(this.player.position);
+            this.UpdateCamera();
         });
         
     }
