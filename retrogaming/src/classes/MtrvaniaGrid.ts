@@ -10,8 +10,8 @@ export class MtrvaniaGrid {
     public blockManager: SpriteManager;
     
     constructor(unit: number, scale: number, scene: Scene, draft: number[][]) {
-        const width = draft.length;
-        const height = draft[0].length;
+        const height = draft.length;
+        const width = draft[0].length;
         // Initializing the grid with correct width and height
         for (let i=0; i < height; i++) {
             this.grid.push([]);

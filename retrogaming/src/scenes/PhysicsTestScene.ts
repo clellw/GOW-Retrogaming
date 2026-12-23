@@ -15,7 +15,7 @@ export class PhysicsTestScene {
     // Constants for display
     UNIT: int = 16;
     SCALE: int = 10;
-    CAMERA_DISTANCE: int = 50;
+    CAMERA_DISTANCE: int = 10;
     DEAD_ZONE = { x: 2*this.SCALE, y: 1*this.SCALE };
     ANIMATION_SPEED: int = 100;
     // Constants for physics
@@ -30,9 +30,9 @@ export class PhysicsTestScene {
         this.engine = new Engine(this.canvas, true);
         this.engine.maxFPS = 30;
         this.scene = new Scene(this.engine);
-        this.camera = new FreeCamera("Camera", new Vector3(0, 0, -this.CAMERA_DISTANCE * this.SCALE), this.scene);
         this.CreateMap();
         this.CreatePlayer();
+        this.camera = new FreeCamera("Camera", new Vector3(this.player.position.x, this.player.position.y, -this.CAMERA_DISTANCE * this.SCALE), this.scene);
         //this.InitializeCamera(); // Useless ?
         this.KeyManager();
         this.GameLoop();
@@ -61,7 +61,11 @@ export class PhysicsTestScene {
 
     CreateMap(): void {
         // Creation of the draft
-        const draft: number[][] = [[1, 0, 1, 1], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+        const draft: number[][] = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0]];
         // Creation of the grid
         const mtrGrid = new MtrvaniaGrid(this.UNIT, this.SCALE, this.scene, draft);
     }
