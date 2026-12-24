@@ -61,11 +61,13 @@ export class PhysicsTestScene {
 
     CreateMap(): void {
         // Creation of the draft
-        const draft: number[][] = [
-        [1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0, 0, 0, 0]];
+        const draft: string[][] = [
+        ["soil", "void", "soil", "soil", "soil", "void", "void", "void", "void", "void"],
+        ["void", "void", "void", "void", "void", "void", "void", "void", "void", "void"],
+        ["soil", "soil", "soil", "soil", "soil", "void", "void", "void", "void", "void"],
+        ["soil", "void", "soil", "soil", "soil", "void", "void", "void", "void", "void"],
+        ["soil", "soil", "soil", "soil", "soil", "void", "void", "void", "void", "void"],
+        ["void", "soil", "void", "void", "void", "void", "void", "void", "void", "void"]];
         // Creation of the grid
         const mtrGrid = new MtrvaniaGrid(this.UNIT, this.SCALE, this.scene, draft);
     }
@@ -84,7 +86,7 @@ export class PhysicsTestScene {
         this.player = new Sprite('player', PlayerManager)
         this.player.width = this.SCALE;
         this.player.height = this.SCALE;
-        this.player.position = new Vector3(0, this.SCALE, 0);
+        this.player.position = new Vector3(0, -3*this.SCALE, 0);
     }
 
     KeyManager(): void {
