@@ -1,7 +1,7 @@
 [
     {
         "name": "seiya",
-        "level": 1,
+        "level": 25,
         "stats": {
             "hp": 25,
             "mp": 27,
@@ -13,15 +13,118 @@
         },
         "talent": {
             "talentID": 0,
-            "name": "",
-            "description": "Gagne des MP à hauteur des dégâts magiques reçus"
+            "name": "Résonance",
+            "description": "Récupère des PM lorsqu'il subit des dégâts magiques.",
+            "effect": "magic-mp"
+        },
+        "equipment": {
+            "id": "rune-de-seve",
+            "name": "Rune de sève",
+            "description": "Rend 2 PV à la fin de chacun de ses tours.",
+            "effect": "end-turn-heal",
+            "value": 2
         },
         "specials": [
             {
                 "specID": 1,
-                "name": "",
-                "description": ".",
-                "cost": 4
+                "name": "Flamme vive",
+                "description": "Une attaque de braise qui annonce Zenith.",
+                "cost": 5,
+                "effect": "damage",
+                "power": 8,
+                "element": "braise",
+                "forecast": "Zenith",
+                "learnedAtLevel": 1
+            },
+            {
+                "specID": 2,
+                "name": "Lueur apaisante",
+                "description": "Soigne un allié et lui accorde une régénération.",
+                "cost": 4,
+                "effect": "heal",
+                "power": 3,
+                "element": "lueur",
+                "learnedAtLevel": 1
+            },
+            {
+                "specID": 3,
+                "name": "Lueur dérobante",
+                "description": "Une attaque de lumière qui peut subtiliser la faveur de Dégagé.",
+                "cost": 3,
+                "effect": "steal",
+                "power": 4,
+                "element": "lueur",
+                "learnedAtLevel": 5
+            },
+            {
+                "specID": 4,
+                "name": "Onde de braise",
+                "description": "Une déferlante de feu concentré.",
+                "cost": 6,
+                "effect": "damage",
+                "power": 10,
+                "element": "braise",
+                "learnedAtLevel": 3
+            },
+            {
+                "specID": 5,
+                "name": "Éclat lunaire",
+                "description": "Frappe l'adversaire d'une lueur nocturne.",
+                "cost": 6,
+                "effect": "damage",
+                "power": 12,
+                "element": "croissant",
+                "learnedAtLevel": 8
+            },
+            {
+                "specID": 6,
+                "name": "Voile protecteur",
+                "description": "Renforce la défense d'un allié.",
+                "cost": 5,
+                "effect": "boost",
+                "power": 3,
+                "learnedAtLevel": 11
+            },
+            {
+                "specID": 7,
+                "name": "Rayon d'astre",
+                "description": "Lance un puissant rayon d'étoile.",
+                "cost": 8,
+                "effect": "damage",
+                "power": 16,
+                "element": "astre",
+                "learnedAtLevel": 14
+            },
+            {
+                "specID": 8,
+                "name": "Flamme solaire",
+                "description": "Une attaque de braise renforcée par le zénith.",
+                "cost": 9,
+                "effect": "damage",
+                "power": 18,
+                "element": "braise",
+                "forecast": "Zenith",
+                "learnedAtLevel": 17
+            },
+            {
+                "specID": 9,
+                "name": "Soin radieux",
+                "description": "Restaure une grande quantité de PV à un allié.",
+                "cost": 8,
+                "effect": "heal",
+                "power": 6,
+                "element": "lueur",
+                "learnedAtLevel": 21
+            },
+            {
+                "specID": 10,
+                "name": "Comète royale",
+                "description": "Fait pleuvoir une comète sur un adversaire.",
+                "cost": 12,
+                "effect": "damage",
+                "power": 22,
+                "element": "astre",
+                "learnedAtLevel": 25
             }
         ]
     },
@@ -29,7 +132,7 @@
 
     {
         "name": "lanazt",
-        "level": 1,
+        "level": 25,
         "stats": {
             "hp": 31,
             "mp": 11,
@@ -41,15 +144,115 @@
         },
         "talent": {
             "talentID": 1,
-            "name": "",
-            "description": "."
+            "name": "Instinct de survie",
+            "description": "Ses attaques sont plus puissantes sous la moitié de ses PV.",
+            "effect": "low-health-attack"
+        },
+        "equipment": {
+            "id": "brassard-impact",
+            "name": "Brassard d'impact",
+            "description": "Augmente de 15 % les dégâts physiques.",
+            "effect": "physical-attack-boost",
+            "value": 15
         },
         "specials": [
             {
                 "specID": 10,
-                "name": "",
-                "description": ".",
-                "cost": 3
+                "name": "Onde vive",
+                "description": "Une attaque de source qui annonce la Trombe.",
+                "cost": 3,
+                "effect": "damage",
+                "power": 5,
+                "element": "source",
+                "forecast": "Trombe",
+                "learnedAtLevel": 1
+            },
+            {
+                "specID": 11,
+                "name": "Vent protecteur",
+                "description": "Renforce un allié pour ses prochains tours.",
+                "cost": 4,
+                "effect": "boost",
+                "power": 2,
+                "element": "zèle",
+                "learnedAtLevel": 1
+            },
+            {
+                "specID": 12,
+                "name": "Frappe de cime",
+                "description": "Une attaque puissante inspirée des montagnes.",
+                "cost": 4,
+                "effect": "damage",
+                "power": 4,
+                "element": "cime",
+                "learnedAtLevel": 3
+            },
+            {
+                "specID": 13,
+                "name": "Brise-lame",
+                "description": "Une frappe physique qui fend les défenses.",
+                "cost": 4,
+                "effect": "damage",
+                "power": 6,
+                "learnedAtLevel": 5
+            },
+            {
+                "specID": 14,
+                "name": "Étincelle vive",
+                "description": "Une décharge électrique qui peut étourdir.",
+                "cost": 5,
+                "effect": "damage",
+                "power": 6,
+                "element": "étincelle",
+                "learnedAtLevel": 8
+            },
+            {
+                "specID": 15,
+                "name": "Rempart minéral",
+                "description": "Renforce la défense d'un allié.",
+                "cost": 5,
+                "effect": "boost",
+                "power": 3,
+                "learnedAtLevel": 11
+            },
+            {
+                "specID": 16,
+                "name": "Poing d'acier",
+                "description": "Un coup physique précis et puissant.",
+                "cost": 6,
+                "effect": "damage",
+                "power": 9,
+                "learnedAtLevel": 14
+            },
+            {
+                "specID": 17,
+                "name": "Vague abyssale",
+                "description": "Une vague de source s'abat sur la cible.",
+                "cost": 7,
+                "effect": "damage",
+                "power": 9,
+                "element": "source",
+                "learnedAtLevel": 17
+            },
+            {
+                "specID": 18,
+                "name": "Souffle réparateur",
+                "description": "Restaure les PV d'un allié.",
+                "cost": 8,
+                "effect": "heal",
+                "power": 5,
+                "element": "lueur",
+                "learnedAtLevel": 21
+            },
+            {
+                "specID": 19,
+                "name": "Choc du sommet",
+                "description": "Une frappe implacable guidée par la cime.",
+                "cost": 10,
+                "effect": "damage",
+                "power": 14,
+                "element": "cime",
+                "learnedAtLevel": 25
             }
         ]
     }

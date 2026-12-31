@@ -202,4 +202,10 @@ export class PhysicsTestScene {
         });
         
     }
+
+    dispose(): void {
+        this.engine.stopRenderLoop();
+        this.scene.dispose();
+        this.engine.dispose();
+    }
 }
